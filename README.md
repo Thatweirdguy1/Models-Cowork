@@ -95,7 +95,7 @@ Hermes uses the active model by default. NVIDIA Nemotron 3 Ultra is recognized a
 
 ### Uploading into Claude Code
 
-For Claude Code's plugin uploader, download [`Model-Cowork-Claude-Code-v1.0.1.zip`](https://github.com/Thatweirdguy1/Models-Cowork/releases/download/v1.0.1/Model-Cowork-Claude-Code-v1.0.1.zip). Do **not** upload GitHub's automatically generated “Source code (zip)” archive: it contains the whole multi-host repository, so `.claude-plugin/plugin.json` is not at the archive root.
+For Claude Code's plugin uploader, download [`Model-Cowork-Claude-Code-v1.1.0.zip`](https://github.com/Thatweirdguy1/Models-Cowork/releases/download/v1.1.0/Model-Cowork-Claude-Code-v1.1.0.zip). Do **not** upload GitHub's automatically generated “Source code (zip)” archive: it contains the whole multi-host repository, so `.claude-plugin/plugin.json` is not at the archive root.
 
 ## Help improve Model Cowork
 
