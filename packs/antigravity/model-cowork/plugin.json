@@ -1,6 +1,6 @@
 {
   "name": "model-cowork",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "description": "Capability-aware multi-model coding coordination with safe handoffs.",
   "author": {"name": "Model Cowork contributors"},
   "license": "MIT"

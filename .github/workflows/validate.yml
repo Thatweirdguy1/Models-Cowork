@@ -31,5 +31,7 @@ jobs:
           test -f packs/copilot/model-cowork/.github/skills/model-cowork/SKILL.md
           test -f packs/antigravity/model-cowork/plugin.json
           test -f packs/ollama/model-cowork/model_cowork.py
+          test -f packs/hermes/model-cowork/SKILL.md
+          test -f skills/model-cowork/SKILL.md
       - name: Scan tracked files for secrets
         run: python scripts/scan_secrets.py

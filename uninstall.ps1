@@ -7,7 +7,9 @@ $targets = @(
     (Join-Path $env:USERPROFILE '.claude\skills\model-cowork'),
     (Join-Path $env:USERPROFILE '.copilot\skills\model-cowork'),
     (Join-Path $env:USERPROFILE '.gemini\config\plugins\model-cowork'),
-    (Join-Path $env:USERPROFILE '.model-cowork\ollama')
+    (Join-Path $env:USERPROFILE '.model-cowork\ollama'),
+    (Join-Path $env:USERPROFILE '.hermes\skills\model-cowork'),
+    $(if ($env:LOCALAPPDATA) { Join-Path $env:LOCALAPPDATA 'hermes\skills\model-cowork' })
 )
 foreach ($target in $targets) {
     if ((Test-Path -LiteralPath $target) -and (Test-Path -LiteralPath (Join-Path $target '.model-cowork-owned'))) {
@@ -29,4 +31,3 @@ foreach ($file in $files | Select-Object -Unique) {
     }
 }
 Write-Output 'Marketplace entry and backups are retained to avoid destructive shared-config edits.'
-

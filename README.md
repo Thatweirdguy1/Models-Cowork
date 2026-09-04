@@ -4,11 +4,11 @@
 
 [![Validation](https://img.shields.io/github/actions/workflow/status/Thatweirdguy1/Models-Cowork/validate.yml?branch=main&label=validation)](https://github.com/Thatweirdguy1/Models-Cowork/actions/workflows/validate.yml)
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
-[![Built for five hosts](https://img.shields.io/badge/hosts-5-5B5BD6)](#supported-hosts)
+[![Built for six hosts](https://img.shields.io/badge/hosts-6-5B5BD6)](#supported-hosts)
 
 Model Cowork is an open, dependency-free coordination kit for AI-assisted software work. It helps decide **which available model should do which job**, keeps parallel workers from editing the same files, and asks every worker to return proof of what changed and how it was checked.
 
-It supports **Codex**, **Claude Code**, **GitHub Copilot**, **Google Antigravity**, and **Ollama**. When apps cannot directly delegate to one another, it produces a portable handoff packet you can paste into the next tool.
+It supports **Codex**, **Claude Code**, **GitHub Copilot**, **Google Antigravity**, **Ollama**, and **Hermes Agent**. When apps cannot directly delegate to one another, it produces a portable handoff packet you can paste into the next tool.
 
 ## Why Model Cowork?
 
@@ -43,7 +43,7 @@ Model Cowork should inspect the project, decide whether the work is safe to spli
 | GitHub, branches, pull requests | Git specialist | Git tools and review discipline |
 | Search, docs, renames | Fast worker | Low-latency, low-cost execution |
 
-The registry contains candidate aliases for GPT, Claude, Gemini, Copilot, and local/cloud Ollama models. It discovers what is actually available before routing; a model name is never treated as guaranteed access.
+The registry contains candidate aliases for GPT, Claude, Gemini, Copilot, NVIDIA Nemotron, and local/cloud Ollama models. It discovers what is actually available before routing; a model name is never treated as guaranteed access.
 
 ## Modes
 
@@ -71,6 +71,7 @@ Use Model Cowork in local-private mode. Review this private API using only local
 | GitHub Copilot | Agent skill plus lead, fast-worker, and reviewer profiles |
 | Antigravity | Native plugin, skills, agents, workflow, rule, and hook structure |
 | Ollama | Local model discovery and dependency-free router/chat adapter |
+| Hermes Agent | Native skill/tap with subagent-aware routing and Nemotron 3 Ultra preference |
 
 ## Install
 
@@ -82,6 +83,15 @@ powershell -ExecutionPolicy Bypass -File .\install.ps1
 ```
 
 See [Installation](docs/INSTALLATION.md) for host locations, restart guidance, and removal.
+
+### Hermes Agent
+
+```powershell
+hermes skills tap add Thatweirdguy1/Models-Cowork
+hermes skills install Thatweirdguy1/Models-Cowork/model-cowork
+```
+
+Hermes uses the active model by default. NVIDIA Nemotron 3 Ultra is recognized as the preferred high-reasoning lead, while newly available Hermes models can still be supplied at runtime without waiting for a registry update. Model Cowork does not change your provider settings or API keys.
 
 ### Uploading into Claude Code
 
@@ -121,7 +131,7 @@ The lead/integrator alone assembles work and may make the final commit or push a
 
 ```text
 core/       Shared registry, router, schemas, tests, and handoff templates
-packs/      Host-native packs for Codex, Claude, Copilot, Antigravity, and Ollama
+packs/      Host-native packs for Codex, Claude, Copilot, Antigravity, Ollama, and Hermes
 install.ps1 Global Windows installer with backups
 uninstall.ps1 Safe removal for Model Cowork-owned paths
 docs/       Installation, contribution, and security guidance

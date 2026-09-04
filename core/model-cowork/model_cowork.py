@@ -58,15 +58,23 @@ def route(task_type: str, available: set[str], host: str | None, mode: str) -> l
     wanted = TASK_CAPABILITIES.get(task_type, {"coding"})
     available = available | {name.removesuffix(":latest") for name in available}
     candidates = []
+    matched_available: set[str] = set()
     for model in load_registry():
         names = {model["id"], *model.get("aliases", [])}
         if available and not names.intersection(available):
             continue
+        matched_available.update(names.intersection(available))
         if host and host not in model.get("hosts", []):
             continue
         rank = score(model, wanted, mode)
         if rank >= 0:
             candidates.append({"model": model["id"], "score": rank, "matched": sorted(wanted.intersection(model.get("capabilities", [])))})
+    # Hermes can expose models from many providers. Preserve runtime-discovered
+    # models even when an alias is newer than this seed registry, without
+    # inventing capabilities for them.
+    if host == "hermes" and mode != "local-private":
+        for model_name in sorted(available - matched_available):
+            candidates.append({"model": model_name, "score": 0, "matched": []})
     return sorted(candidates, key=lambda item: (-item["score"], item["model"]))
 
 
@@ -96,7 +104,7 @@ def main() -> int:
     discover.add_argument("--url", default="http://127.0.0.1:11434")
     routing = sub.add_parser("route")
     routing.add_argument("task_type", choices=sorted(TASK_CAPABILITIES))
-    routing.add_argument("--host", choices=["codex", "claude", "copilot", "antigravity", "ollama"])
+    routing.add_argument("--host", choices=["codex", "claude", "copilot", "antigravity", "ollama", "hermes"])
     routing.add_argument("--mode", choices=["balanced", "quality", "economy", "local-private"], default="balanced")
     routing.add_argument("--available", nargs="*", default=[])
     check = sub.add_parser("check-ledger")

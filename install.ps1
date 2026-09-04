@@ -90,7 +90,16 @@ Copy-OwnedDirectory (Join-Path $suite 'packs\antigravity\model-cowork') (Join-Pa
 # Ollama adapter; Ollama itself is optional and discovered at runtime.
 Copy-OwnedDirectory (Join-Path $suite 'packs\ollama\model-cowork') (Join-Path $env:USERPROFILE '.model-cowork\ollama')
 
-$commands = 'codex', 'claude', 'copilot', 'agy', 'ollama'
+# Hermes Agent native skill. Current Windows desktop installs use
+# %LOCALAPPDATA%\hermes; retain ~/.hermes as a portable CLI fallback.
+$hermesRoot = Join-Path $env:USERPROFILE '.hermes'
+$localHermesRoot = if ($env:LOCALAPPDATA) { Join-Path $env:LOCALAPPDATA 'hermes' } else { $null }
+if ($localHermesRoot -and (Test-Path -LiteralPath $localHermesRoot)) {
+    $hermesRoot = $localHermesRoot
+}
+Copy-OwnedDirectory (Join-Path $suite 'packs\hermes\model-cowork') (Join-Path $hermesRoot 'skills\model-cowork')
+
+$commands = 'codex', 'claude', 'copilot', 'agy', 'ollama', 'hermes'
 foreach ($command in $commands) {
     if (-not (Get-Command $command -ErrorAction SilentlyContinue)) { $report.warnings += "$command executable not found on PATH; its pack was installed but runtime verification is pending." }
 }

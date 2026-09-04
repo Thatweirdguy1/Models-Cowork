@@ -31,6 +31,10 @@ Run `model_cowork.py route <task-type> --host <host> --mode <mode> --available <
 
 Use strong reasoning for architecture, difficult debugging, security, payment boundaries, and final review. Use coding specialists for implementation. Use vision-capable models for screenshot/UI work. Use fast models for search, formatting, documentation, and bounded mechanical edits. Use local Ollama models for private or inexpensive tasks and escalate only when permitted and verification fails.
 
+### Hermes Agent
+
+Use Hermes' active model as the lead unless the user requests a model change. NVIDIA Nemotron 3 Ultra is a strong default for architecture, long-running coding, difficult debugging, security review, and final integration. Before model-specific delegation, inspect the models currently exposed by Hermes; treat the registry as aliases and preferences, not entitlements. Use Hermes subagents only for assignments with disjoint file ownership. Never modify provider credentials or `~/.hermes/.env`.
+
 ## Specialists
 
 - **Lead/integrator:** scopes, assigns ownership, resolves conflicts, verifies, and alone commits/pushes.

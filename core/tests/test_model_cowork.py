@@ -22,6 +22,14 @@ class RouterTests(unittest.TestCase):
         result = MC.route("backend-api", {"qwen2.5-coder:latest"}, "ollama", "balanced")
         self.assertEqual([item["model"] for item in result], ["qwen2.5-coder"])
 
+    def test_hermes_nemotron_ultra_alias_routes_to_seed(self):
+        result = MC.route("architecture", {"nvidia/nemotron-3-ultra:free"}, "hermes", "quality")
+        self.assertEqual([item["model"] for item in result], ["nvidia/nemotron-3-ultra-550b-a55b"])
+
+    def test_hermes_preserves_runtime_discovered_models(self):
+        result = MC.route("mechanical", {"provider/new-fast-model"}, "hermes", "balanced")
+        self.assertEqual(result, [{"model": "provider/new-fast-model", "score": 0, "matched": []}])
+
     def test_local_private_never_routes_cloud(self):
         result = MC.route("backend-api", set(), None, "local-private")
         registry = {item["id"]: item for item in MC.load_registry()}
